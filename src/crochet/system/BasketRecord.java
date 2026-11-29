@@ -8,6 +8,6 @@ package crochet.system;
  *
  * @author lbh20b
  */
-public record BasketRecord(int basketID, int productID) {
+public record BasketRecord(int basketID, int productID, int quantity) {
 
 }

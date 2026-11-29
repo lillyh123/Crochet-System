@@ -110,12 +110,6 @@ public class Utils {
         br.close();
     }
     
-    public String getRecordBasedOnId(String filename, int id) throws FileNotFoundException{
-        FileReader fr = new FileReader(filename);
-        BufferedReader br = new BufferedReader(fr);
-        // read record
-        return "";
-    }
     
     public int countReports(String adviceid) throws FileNotFoundException, IOException{
         FileReader fr = new FileReader("Advice.txt");
@@ -166,14 +160,43 @@ public class Utils {
         bw.close();
     }
     
+    public void deleteRecord(String filename, int id) throws FileNotFoundException, IOException{
+        FileReader fr = new FileReader(filename);
+        BufferedReader br = new BufferedReader(fr);
+        StringBuilder newContent = new StringBuilder();
+        String line;
+        while((line=br.readLine())!=null){
+            String items[] = line.split(",");
+            if(Integer.parseInt(items[0])==id){
+                
+            }
+            else{
+                newContent.append(line);
+                newContent.append(System.lineSeparator());  //new line
+            }
+        }
+        
+        FileWriter fw = new FileWriter(filename, false);
+        BufferedWriter bw = new BufferedWriter(fw);
+        bw.write(newContent.toString());
+        bw.close();}
+    
     public String[] getProductRecordbyId(String searchid){
-        String result[] = null;
+        String[] result = new String[9];
         ProductsRecord retrieved = Data.productMap.get(searchid);
         if(retrieved!=null){
-            //result =String.valueOf(retrieved.id())+","+String.valueOf(retrieved.itemname())+","+String.valueOf(retrieved.description())+","+String.valueOf(retrieved.price())+","+String.valueOf(retrieved.sizeunit())+","+String.valueOf(retrieved.size())+","+String.valueOf(retrieved.quantity())+","+String.valueOf(retrieved.seller())+","+String.valueOf(retrieved.rating());
-            
+            result = new String[]{String.valueOf(retrieved.id()),String.valueOf(retrieved.itemname()),String.valueOf(retrieved.description()),String.valueOf(retrieved.price()),String.valueOf(retrieved.sizeunit()),String.valueOf(retrieved.size()),String.valueOf(retrieved.type()),String.valueOf(retrieved.quantity()),String.valueOf(retrieved.seller()),String.valueOf(retrieved.rating())};
         }
         return result;
         
+    }
+    
+    public String getBasketItemQuantity(String basketid){
+        String quantity = "1";
+        BasketRecord retrieved = Data.basketMap.get(basketid);
+        if(retrieved!=null){
+            quantity = String.valueOf(retrieved.quantity());
+        }
+        return quantity;
     }
 }

@@ -4,24 +4,40 @@
  */
 package crochet.system;
 
+import java.awt.Dimension;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 /**
  *
  * @author lbh20b
  */
 public class BasketItemPanel extends javax.swing.JPanel {
     int productID = 0;
+    int basketID = 0;
+    int quantity = 0;
+    
+    Utils u1 = new Utils();
+    MainMenu main = new MainMenu(3);
     /**
      * Creates new form BasketItemPanel
      */
     public BasketItemPanel() {
         initComponents();
+        this.setPreferredSize(new Dimension(460, 50));
     }
     
-    public void setDetails(String title, String quantity, String price, int id){
+    public void setDetails(int basketid,String title, String quant, String price, int productid){
         TitleLabel.setText(title);
         PriceLabel.setText(price);
-        QuantityLabel.setText(quantity);
-        productID = id;
+        QuantityLabel.setText(quant);
+        
+        productID = productid;
+        basketID = basketid;
+        quantity = Integer.parseInt(quant);
         
     }
     /**
@@ -65,17 +81,17 @@ public class BasketItemPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(RemoveButton, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 342, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 332, Short.MAX_VALUE)
                 .addComponent(PriceLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(layout.createSequentialGroup()
                     .addGap(60, 60, 60)
                     .addComponent(TitleLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(133, Short.MAX_VALUE)))
+                    .addContainerGap(123, Short.MAX_VALUE)))
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                    .addContainerGap(346, Short.MAX_VALUE)
+                    .addContainerGap(336, Short.MAX_VALUE)
                     .addComponent(QuantityLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGap(86, 86, 86)))
         );
@@ -86,22 +102,58 @@ public class BasketItemPanel extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(PriceLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(RemoveButton, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(0, 7, Short.MAX_VALUE))
+                .addGap(0, 6, Short.MAX_VALUE))
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                    .addContainerGap(7, Short.MAX_VALUE)
+                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(TitleLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addContainerGap()))
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                    .addContainerGap(7, Short.MAX_VALUE)
+                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(QuantityLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addContainerGap()))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void RemoveButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveButtonActionPerformed
-        // TODO add your handling code here:
+        quantity = quantity-1;
+        String data = String.valueOf(basketID)+","+String.valueOf(productID)+","+quantity;
+        
+        //if quantity <= 0, remove from basket  
+        
+        
+        //update basket file and record
+        try {
+            u1.editFileContent("Basket.txt", basketID, data);
+        } catch (IOException ex) {
+            Logger.getLogger(BasketItemPanel.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        BasketRecord b = new BasketRecord(basketID, productID,quantity);
+        Data.basketMap.put(String.valueOf(basketID), b);
+        
+        //add one to the product in the product file
+        String[] productDetails = u1.getProductRecordbyId(String.valueOf(productID));
+        String oldquantity = productDetails[7];
+        String productQuantity = String.valueOf(Integer.parseInt(oldquantity)+1);
+        //result = new String[]{String.valueOf(retrieved.id()),String.valueOf(retrieved.itemname()),String.valueOf(retrieved.description()),String.valueOf(retrieved.price()),String.valueOf(retrieved.sizeunit()),String.valueOf(retrieved.size()),String.valueOf(retrieved.quantity()),String.valueOf(retrieved.seller()),String.valueOf(retrieved.rating())};
+
+        String newData = productDetails[0]+","+productDetails[1]+","+productDetails[2]+","+productDetails[3]+","+productDetails[4]+","+productDetails[5]+","+productDetails[6]+","+productQuantity+","+productDetails[8]+","+productDetails[9];
+        try {
+            u1.editFileContent("Products.txt", productID, newData);
+        } catch (IOException ex) {
+            Logger.getLogger(BasketItemPanel.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        
+        //re-open page
+        BasketMenu basket = new BasketMenu();
+        try {
+            basket.loadBasketItems();
+        } catch (IOException ex) {
+            Logger.getLogger(BasketItemPanel.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        basket.setVisible(true);
+        
     }//GEN-LAST:event_RemoveButtonActionPerformed
 
 

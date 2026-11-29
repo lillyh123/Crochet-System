@@ -4,6 +4,9 @@
  */
 package crochet.system;
 
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -15,7 +18,19 @@ import javax.swing.JFrame;
  */
 public class ProductDetailsForm extends javax.swing.JFrame {
     Utils u1 = new Utils();
+    MainMenu main = new MainMenu(3);
+    Data d1 = new Data();
+    
     int productId = 0;
+    String itemname;
+    String description;
+    String numprice;
+    String sizeunit;
+    String size;
+    String type;
+    int numquantity;
+    String sellerusername;
+    String rating;
     /**
      * Creates new form ProductDetailsForm
      */
@@ -194,34 +209,111 @@ public class ProductDetailsForm extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-    public void setDetails(int id, String title, String description, String price, String quantity, String seller, String rating, String category, String size, String unit){
+    public void setDetails(int id, String title, String desc, String price, String quantity, String seller, String rating10, String category, String sizeOfProduct, String unit){
         TitleLabel.setText(title);
         DescriptionLabel.setText(description);
         PriceLabel.setText(price); 
         QuantityLabel.setText(quantity);
         SellerLabel.setText(seller);
-        RatingLabel.setText("Rating: "+rating+"/10");
+        RatingLabel.setText("Rating: "+rating10+"/10");
         CategoryLabel.setText("Category: "+category);
-        SizeLabel.setText(size+" "+unit);
+        SizeLabel.setText(sizeOfProduct+" "+unit);
         productId = id;
+        
+        itemname = title;
+        description = desc;
+        numprice = price;
+        sizeunit = unit;
+        size = sizeOfProduct;
+        type = category;
+        numquantity = Integer.parseInt(quantity);
+        sellerusername = seller;
+        rating = rating10;
     }
     
     
     private void AddToBasketButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddToBasketButtonActionPerformed
-        int basketItemId=0;
-        try {
-            basketItemId = u1.getID("BasketID.txt");
-        } catch (IOException ex) {
+
+        //check if the product id is already in the basket to update the quantity (rather than having diff. items for the same thing)
+        try{
+            FileReader fr = new FileReader("Basket.txt");
+            BufferedReader br = new BufferedReader(fr);
+            String line;
+            boolean alreadyExists = false;
+            while((line=br.readLine())!=null){
+                String[] items = line.split(",");
+                if(items[1].equals(String.valueOf(productId))){
+                    alreadyExists = true;
+                    int newBasketQuantity = Integer.parseInt(items[2])+1;
+                    String newContent = items[0]+","+items[1]+","+newBasketQuantity;
+                    u1.editFileContent("Basket.txt", Integer.parseInt(items[0]), newContent);
+                    BasketRecord b = new BasketRecord(Integer.parseInt(items[0]), Integer.parseInt(items[1]), newBasketQuantity);
+                    Data.basketMap.put(items[0], b);
+                    
+                     //need to reduce quantity by 1, so getting data stored for that  and just changing quantity
+                    String newProductQuantity = String.valueOf(numquantity-1);
+                    numquantity = Integer.parseInt(newProductQuantity);
+                    String newData = productId+","+itemname+","+description+","+numprice+","+sizeunit+","+size+","+type+","+newProductQuantity+","+sellerusername+","+rating;
+                    u1.editFileContent("Products.txt", productId, newData);
+                    QuantityLabel.setText(newProductQuantity);
+                    
+                    if(newProductQuantity.equals("0")){
+                        u1.deleteRecord("ProductsForSale.txt", productId);
+                        main.loadProducts();
+                        main.loadAdviceItems();
+                        main.setVisible(true);
+                        this.dispose();
+                    }
+                    
+                    d1.productsIntoRecords();
+                    main.loadProducts();
+                }
+            }
+            
+            if(!alreadyExists){
+                int basketItemId=0;
+                    try {
+                        basketItemId = u1.getID("BasketID.txt");
+                    } catch (IOException ex) {
+                        Logger.getLogger(ProductDetailsForm.class.getName()).log(Level.SEVERE, null, ex);
+                }
+                try {
+                    String data = String.valueOf(basketItemId)+","+String.valueOf(productId)+","+"1";
+                    u1.writeToFile("Basket.txt", data);
+                    BasketRecord b = new BasketRecord(basketItemId, productId,1);
+                    Data.basketMap.put(String.valueOf(basketItemId), b);
+
+                    //need to reduce quantity by 1, so getting data stored for that  and just changing quantity
+                    String newQuantity = String.valueOf(numquantity-1);
+                    numquantity = Integer.parseInt(newQuantity);
+                    String newData = productId+","+itemname+","+description+","+numprice+","+sizeunit+","+size+","+type+","+newQuantity+","+sellerusername+","+rating;
+                    u1.editFileContent("Products.txt", productId, newData);
+                    QuantityLabel.setText(newQuantity);
+
+                    if(newQuantity.equals("0")){
+                        u1.deleteRecord("ProductsForSale.txt", productId);
+                        main.loadProducts();
+                        main.loadAdviceItems();
+                        main.setVisible(true);
+                        this.dispose();
+                }
+            
+                //update records and change products page
+                d1.productsIntoRecords();
+                main.loadProducts();
+            
+            
+         } catch (IOException ex) {
+                Logger.getLogger(ProductDetailsForm.class.getName()).log(Level.SEVERE, null, ex);
+            }
+                }
+        }
+        
+        catch(FileNotFoundException e){} catch (IOException ex) {
             Logger.getLogger(ProductDetailsForm.class.getName()).log(Level.SEVERE, null, ex);
         }
-        String data = String.valueOf(basketItemId)+","+String.valueOf(productId);
-        try {
-            u1.writeToFile("Basket.txt", data);
-            BasketRecord b = new BasketRecord(basketItemId, productId);
-            Data.basketMap.put(String.valueOf(basketItemId), b);
-        } catch (IOException ex) {
-            Logger.getLogger(ProductDetailsForm.class.getName()).log(Level.SEVERE, null, ex);
-        }
+        
+       
     }//GEN-LAST:event_AddToBasketButtonActionPerformed
 
     /**

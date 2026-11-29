@@ -4,6 +4,7 @@
  */
 package crochet.system;
 
+import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.io.IOException;
 import java.util.Arrays;
@@ -27,25 +28,35 @@ public class BasketMenu extends javax.swing.JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         BasketPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         AllBasketItemsPanel.setLayout(new BoxLayout(AllBasketItemsPanel, BoxLayout.Y_AXIS));
-        AllBasketItemsPanel.setLayout(new GridLayout(0, 3, 10, 10));
+        AllBasketItemsPanel.setLayout(new GridLayout(0, 1, 10, 10));
+        BasketPanel.setPreferredSize(new Dimension(500,300));
+        
     }
     
     public void loadBasketItems() throws IOException{
         AllBasketItemsPanel.removeAll();
         int i = 0;
         BasketRecord retrieved;
-        while((retrieved=Data.basketMap.get(String.valueOf(i)))!=null){
-            i++;
-            BasketItemPanel basketItem = new BasketItemPanel();
-            int basketItemId = retrieved.basketID();
-            //String record = u1.getProductRecordbyId(String.valueOf(basketItemId));
-            //String items[] = record.split(",");
-            
-            //System.out.println(items[1]+","+items[7]+","+items[3]+","+Integer.parseInt(items[0]));
-           // basketItem.setDetails(items[1], items[7], items[3], Integer.parseInt(items[0]));
-            System.out.print("HERE");
-            AllBasketItemsPanel.add(basketItem);
+        float subtotal = 0;
+        while((retrieved=Data.basketMap.get(String.valueOf(i)))!=null ){
+            if(retrieved.quantity()>0){
+                BasketItemPanel basketItem = new BasketItemPanel();
+                int productID = retrieved.productID();
+                String[] record = u1.getProductRecordbyId(String.valueOf(productID));
+                String quantity = u1.getBasketItemQuantity(String.valueOf(i));
+                basketItem.setDetails(Integer.parseInt(record[0]),record[1], quantity, "£ "+String.format("%.2f", Float.valueOf(record[3])),Integer.parseInt(record[0]));
+                subtotal+=Float.valueOf(record[3])*Integer.parseInt(quantity);
+                AllBasketItemsPanel.add(basketItem);
+                i++;
+            }
         }
+        float delivery = (float) 2.00;
+        float total = subtotal + delivery;
+        
+        SubtotalLabel.setText(String.format("%.2f",subtotal));
+        DeliveryLabel.setText(String.format("%.2f",delivery));
+        TotalLabel.setText(String.format("%.2f",total));
+        
         AllBasketItemsPanel.revalidate();
         AllBasketItemsPanel.repaint();
         BasketPanel.revalidate();
@@ -87,7 +98,7 @@ public class BasketMenu extends javax.swing.JFrame {
         AllBasketItemsPanel.setLayout(AllBasketItemsPanelLayout);
         AllBasketItemsPanelLayout.setHorizontalGroup(
             AllBasketItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 420, Short.MAX_VALUE)
+            .addGap(0, 489, Short.MAX_VALUE)
         );
         AllBasketItemsPanelLayout.setVerticalGroup(
             AllBasketItemsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -140,11 +151,11 @@ public class BasketMenu extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(SubtotalLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 293, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(BasketPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 422, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(BasketPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(177, 177, 177)
                         .addComponent(jButton1)))
-                .addContainerGap(27, Short.MAX_VALUE))
+                .addContainerGap(14, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -174,7 +185,9 @@ public class BasketMenu extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

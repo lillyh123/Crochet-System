@@ -89,8 +89,9 @@ public class Data {
             String items[] = line.split(",");
             int basketid = Integer.parseInt(items[0]);
             int productid = Integer.parseInt(items[1]);
+            int quantity = Integer.parseInt(items[2]);
             
-            BasketRecord b = new BasketRecord(basketid,productid);
+            BasketRecord b = new BasketRecord(basketid,productid,quantity);
             Data.basketMap.put(String.valueOf(basketid), b);
         }
     }

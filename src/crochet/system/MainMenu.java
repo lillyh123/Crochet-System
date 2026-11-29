@@ -113,7 +113,7 @@ public class MainMenu extends javax.swing.JFrame {
     public void loadProducts() throws FileNotFoundException, IOException{
         //should read from a record instead
         AllItemsPanel.removeAll();
-        FileReader fr = new FileReader("Products.txt");
+        FileReader fr = new FileReader("ProductsForSale.txt");
         BufferedReader br = new BufferedReader(fr);
         String line;
         while((line=br.readLine())!=null){
@@ -220,7 +220,7 @@ public class MainMenu extends javax.swing.JFrame {
         MainMenuTab.setBackground(new java.awt.Color(255, 255, 255));
 
         MainmenuSearchbar.setFont(new java.awt.Font("Century Gothic", 0, 25)); // NOI18N
-        MainmenuSearchbar.setBorder(javax.swing.BorderFactory.createLineBorder(null));
+        MainmenuSearchbar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         MainmenuSearchbar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 MainmenuSearchbarActionPerformed(evt);
@@ -344,7 +344,7 @@ public class MainMenu extends javax.swing.JFrame {
 
         UploadImageButton.setFont(new java.awt.Font("Century Gothic", 0, 20)); // NOI18N
         UploadImageButton.setText("Upload image");
-        UploadImageButton.setBorder(javax.swing.BorderFactory.createLineBorder(null));
+        UploadImageButton.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         UploadImageButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 UploadImageButtonActionPerformed(evt);
@@ -493,7 +493,7 @@ public class MainMenu extends javax.swing.JFrame {
         AllAdvicePanel.setLayout(AllAdvicePanelLayout);
         AllAdvicePanelLayout.setHorizontalGroup(
             AllAdvicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 986, Short.MAX_VALUE)
+            .addGap(0, 1039, Short.MAX_VALUE)
         );
         AllAdvicePanelLayout.setVerticalGroup(
             AllAdvicePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -509,16 +509,15 @@ public class MainMenu extends javax.swing.JFrame {
             .addGroup(AdviceTabLayout.createSequentialGroup()
                 .addGap(348, 348, 348)
                 .addComponent(AddAdviceButton)
-                .addContainerGap(409, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, AdviceTabLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(AdviceTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, AdviceTabLayout.createSequentialGroup()
-                        .addComponent(AdviceSearchBar, javax.swing.GroupLayout.PREFERRED_SIZE, 805, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(96, 96, 96))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, AdviceTabLayout.createSequentialGroup()
-                        .addComponent(AdvicePanel, javax.swing.GroupLayout.PREFERRED_SIZE, 988, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap())))
+                .addComponent(AdviceSearchBar, javax.swing.GroupLayout.PREFERRED_SIZE, 805, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(96, 96, 96))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, AdviceTabLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(AdvicePanel)
+                .addContainerGap())
         );
         AdviceTabLayout.setVerticalGroup(
             AdviceTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -783,7 +782,6 @@ public class MainMenu extends javax.swing.JFrame {
         BasketMenu basketmenu = new BasketMenu();
         try {
             basketmenu.loadBasketItems();
-            System.out.println("HERE 2");
         } catch (IOException ex) {
             Logger.getLogger(MainMenu.class.getName()).log(Level.SEVERE, null, ex);
         }

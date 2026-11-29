@@ -1,4 +1,5 @@
-0,hat,crocheted hat,14.0,mm,120x20x30,Clothing,3,ste27,8
-1,asdasd,asd,5.0,mm,4x6x2,Pattern,9,ste27,8
-2,Scarf,Crochet scarf,25.0,cm,100x20x2,Clothing,3,ste27,8
-3,pattern,jnsdf,12.372,mm,3x5x6,Pattern,1,ste27,8
+0,blanket,crochted blanket,50.0,cm,200x100x2,Household,5,ste27,8
+1,hat,crochet hat,12.0,cm,3x4x5,Clothing,1,ste27,8
+2,asas,ASAs,126.00,mm,5x9x9,Pattern,7,ste27,8
+3,new item,dfsds,30.00,mm,4x9x9,Pattern,4,ste27,8
+4,mittens,crocheted,15.25,cm,20x7x1,Clothing,7,ste27,8

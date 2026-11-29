@@ -230,7 +230,6 @@ public class SellingitemsForm extends javax.swing.JFrame {
     }//GEN-LAST:event_QuantitytxtActionPerformed
 
     private void ItemsforsaleButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ItemsforsaleButtonActionPerformed
-        // create a record
         String itemname = ItemNametxt.getText();
         String description = Descriptiontxt.getText();
         String price = Pricetxt.getText();
@@ -285,6 +284,7 @@ public class SellingitemsForm extends javax.swing.JFrame {
                 id = utils.getID("ProductID.txt");
                 String record = id+","+itemname+","+description+","+numprice+","+sizeunit+","+size+","+type+","+numquantity+","+sellerusername+","+rating;
                 utils.writeToFile("Products.txt", record);
+                utils.writeToFile("ProductsForSale.txt", record);
                 ProductsRecord p = new ProductsRecord(id,itemname,description,numprice,sizeunit,size,type,numquantity,sellerusername,rating);
                 Data.productMap.put(String.valueOf(id),p);
                 

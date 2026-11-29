@@ -4,3 +4,4 @@
 3,TESTTTTT,f,Clothing,8,N/A,23/11/2026
 4,project,this is a project to test if this works,Pattern,12,N/A,24/11/2026
 5,PROEJCT,asdasdasd,Pattern,45,N/A,24/11/2026
+6,new porject,my project,Pattern,4,N/A,29/11/2026

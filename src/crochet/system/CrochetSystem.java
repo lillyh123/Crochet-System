@@ -14,6 +14,7 @@ public class CrochetSystem {
 
     /**
      * @param args the command line arguments
+     * @throws java.io.IOException
      */
     public static void main(String[] args) throws IOException {
         MainMenu mainmenu = new MainMenu(0);
@@ -23,7 +24,11 @@ public class CrochetSystem {
         d1.projectsIntoRecords();
         d1.productsIntoRecords();
         d1.adviceIntoRecords();
-        d1.basketItemsIntoRecords();
+        try{
+            d1.basketItemsIntoRecords();
+        }
+        catch(IOException e){}
+        
         
         mainmenu.setVisible(true);
         mainmenu.loadAdviceItems();
