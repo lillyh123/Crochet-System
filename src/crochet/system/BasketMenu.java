@@ -6,7 +6,11 @@ package crochet.system;
 
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.List;
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import javax.swing.BoxLayout;
 import javax.swing.JFrame;
@@ -19,6 +23,14 @@ import javax.swing.JScrollPane;
 public class BasketMenu extends javax.swing.JFrame {
     Utils u1 = new Utils();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(BasketMenu.class.getName());
+    
+    float subtotal = 0;
+    float delivery;
+    float total;
+   
+    // https://www.geeksforgeeks.org/java/initializing-a-list-in-java/ - didn't entirely work but changing the list to ArrayList worked
+    ArrayList<String> itemsInBasket = new ArrayList<>();
+    
 
     /**
      * Creates new form BasketMenu
@@ -36,22 +48,36 @@ public class BasketMenu extends javax.swing.JFrame {
     public void loadBasketItems() throws IOException{
         AllBasketItemsPanel.removeAll();
         int i = 0;
-        BasketRecord retrieved;
-        float subtotal = 0;
-        while((retrieved=Data.basketMap.get(String.valueOf(i)))!=null ){
-            if(retrieved.quantity()>0){
-                BasketItemPanel basketItem = new BasketItemPanel();
-                int productID = retrieved.productID();
-                String[] record = u1.getProductRecordbyId(String.valueOf(productID));
-                String quantity = u1.getBasketItemQuantity(String.valueOf(i));
-                basketItem.setDetails(Integer.parseInt(record[0]),record[1], quantity, "£ "+String.format("%.2f", Float.valueOf(record[3])),Integer.parseInt(record[0]));
-                subtotal+=Float.valueOf(record[3])*Integer.parseInt(quantity);
-                AllBasketItemsPanel.add(basketItem);
-                i++;
-            }
+        FileReader fr = new FileReader("Basket.txt");
+        BufferedReader br = new BufferedReader(fr);
+        String line;
+        while((line=br.readLine())!=null){
+            String[] items = line.split(",");
+            BasketItemPanel basketItem = new BasketItemPanel();
+            String[] record = u1.getProductRecordbyId(String.valueOf(items[1]));
+            String quantity = u1.getBasketItemQuantity(items[0]);
+            basketItem.setDetails(Integer.parseInt(items[0]),record[1], quantity, "£ "+String.format("%.2f", Float.valueOf(record[3])),Integer.parseInt(record[0]));
+            subtotal+=Float.valueOf(record[3])*Integer.parseInt(quantity);
+            AllBasketItemsPanel.add(basketItem);
+            itemsInBasket.add(record[1]+","+String.format("%.2f", Float.valueOf(record[3]))+","+quantity);
         }
-        float delivery = (float) 2.00;
-        float total = subtotal + delivery;
+    
+        /** causes an issue with records, as the when an item gets deleted from the basket, the record has nothing it, which breaks this loop below
+        BasketRecord retrieved;
+        while((retrieved=Data.basketMap.get(String.valueOf(i)))!=null ){
+            BasketItemPanel basketItem = new BasketItemPanel();
+            int productID = retrieved.productID();
+            String[] record = u1.getProductRecordbyId(String.valueOf(productID));
+            String quantity = u1.getBasketItemQuantity(String.valueOf(i));
+            basketItem.setDetails(Integer.parseInt(record[0]),record[1], quantity, "£ "+String.format("%.2f", Float.valueOf(record[3])),Integer.parseInt(record[0]));
+            subtotal+=Float.valueOf(record[3])*Integer.parseInt(quantity);
+            AllBasketItemsPanel.add(basketItem);
+            i++;
+        }
+        */
+        
+        delivery = (float) 5.00;
+        total = subtotal + delivery;
         
         SubtotalLabel.setText(String.format("%.2f",subtotal));
         DeliveryLabel.setText(String.format("%.2f",delivery));
@@ -81,7 +107,7 @@ public class BasketMenu extends javax.swing.JFrame {
         SubtotalLabel = new javax.swing.JLabel();
         DeliveryLabel = new javax.swing.JLabel();
         TotalLabel = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        CheckoutButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -125,9 +151,10 @@ public class BasketMenu extends javax.swing.JFrame {
         TotalLabel.setFont(new java.awt.Font("Century Gothic", 0, 20)); // NOI18N
         TotalLabel.setText("0.00");
 
-        jButton1.setBackground(new java.awt.Color(129, 244, 225));
-        jButton1.setFont(new java.awt.Font("Century Gothic", 0, 20)); // NOI18N
-        jButton1.setText("Checkout");
+        CheckoutButton.setBackground(new java.awt.Color(129, 244, 225));
+        CheckoutButton.setFont(new java.awt.Font("Century Gothic", 0, 20)); // NOI18N
+        CheckoutButton.setText("Checkout");
+        CheckoutButton.addActionListener(this::CheckoutButtonActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -154,8 +181,8 @@ public class BasketMenu extends javax.swing.JFrame {
                             .addComponent(BasketPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(177, 177, 177)
-                        .addComponent(jButton1)))
-                .addContainerGap(14, Short.MAX_VALUE))
+                        .addComponent(CheckoutButton)))
+                .addContainerGap(21, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -177,7 +204,7 @@ public class BasketMenu extends javax.swing.JFrame {
                     .addComponent(jLabel4)
                     .addComponent(TotalLabel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton1)
+                .addComponent(CheckoutButton)
                 .addContainerGap(21, Short.MAX_VALUE))
         );
 
@@ -185,9 +212,7 @@ public class BasketMenu extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -196,6 +221,12 @@ public class BasketMenu extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void CheckoutButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CheckoutButtonActionPerformed
+        CheckoutForm checkout = new CheckoutForm();
+        checkout.setDetails(subtotal, delivery, total, itemsInBasket);
+        checkout.setVisible(true);
+    }//GEN-LAST:event_CheckoutButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -225,10 +256,10 @@ public class BasketMenu extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel AllBasketItemsPanel;
     private javax.swing.JScrollPane BasketPanel;
+    private javax.swing.JButton CheckoutButton;
     private javax.swing.JLabel DeliveryLabel;
     private javax.swing.JLabel SubtotalLabel;
     private javax.swing.JLabel TotalLabel;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

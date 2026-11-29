@@ -17,7 +17,7 @@ import java.util.logging.Logger;
  */
 public class BasketItemPanel extends javax.swing.JPanel {
     int productID = 0;
-    int basketID = 0;
+    int basketID;
     int quantity = 0;
     
     Utils u1 = new Utils();
@@ -30,7 +30,7 @@ public class BasketItemPanel extends javax.swing.JPanel {
         this.setPreferredSize(new Dimension(460, 50));
     }
     
-    public void setDetails(int basketid,String title, String quant, String price, int productid){
+    public void setDetails(int basketid, String title, String quant, String price, int productid){
         TitleLabel.setText(title);
         PriceLabel.setText(price);
         QuantityLabel.setText(quant);
@@ -118,13 +118,19 @@ public class BasketItemPanel extends javax.swing.JPanel {
 
     private void RemoveButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveButtonActionPerformed
         quantity = quantity-1;
-        String data = String.valueOf(basketID)+","+String.valueOf(productID)+","+quantity;
         
-        //if quantity <= 0, remove from basket  
-        
-        
+        //if quantity <= 0, remove from basket
+        if(quantity<=0){
+            try {
+                u1.deleteRecord("Basket.txt", basketID);
+            } catch (IOException ex) {
+                Logger.getLogger(BasketItemPanel.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+
         //update basket file and record
         try {
+            String data = String.valueOf(basketID)+","+String.valueOf(productID)+","+quantity+","+"TEST";
             u1.editFileContent("Basket.txt", basketID, data);
         } catch (IOException ex) {
             Logger.getLogger(BasketItemPanel.class.getName()).log(Level.SEVERE, null, ex);
@@ -136,10 +142,9 @@ public class BasketItemPanel extends javax.swing.JPanel {
         String[] productDetails = u1.getProductRecordbyId(String.valueOf(productID));
         String oldquantity = productDetails[7];
         String productQuantity = String.valueOf(Integer.parseInt(oldquantity)+1);
-        //result = new String[]{String.valueOf(retrieved.id()),String.valueOf(retrieved.itemname()),String.valueOf(retrieved.description()),String.valueOf(retrieved.price()),String.valueOf(retrieved.sizeunit()),String.valueOf(retrieved.size()),String.valueOf(retrieved.quantity()),String.valueOf(retrieved.seller()),String.valueOf(retrieved.rating())};
-
         String newData = productDetails[0]+","+productDetails[1]+","+productDetails[2]+","+productDetails[3]+","+productDetails[4]+","+productDetails[5]+","+productDetails[6]+","+productQuantity+","+productDetails[8]+","+productDetails[9];
         try {
+            u1.editFileContent("ProductsForSale.txt", productID, newData);
             u1.editFileContent("Products.txt", productID, newData);
         } catch (IOException ex) {
             Logger.getLogger(BasketItemPanel.class.getName()).log(Level.SEVERE, null, ex);
