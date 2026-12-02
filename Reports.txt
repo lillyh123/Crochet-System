@@ -1,5 +1,4 @@
 0,0,ste27,Inappropriate,report 1
-
 1,0,ste27,False information,report
 2,2,ste27,Inappropriate,N/A
 3,1,ste27,Inappropriate,sasdsajdasm
@@ -8,3 +7,13 @@ assksdf,sfkjdf
 safasf
 5,1,ste27,Inappropriate,fdsnmasf!newline!sdfjknsdfs!newline!fkdfgksdg
 6,3,ste27,Inappropriate,fsdfdsf
+7,5,ste27,Irrelevant,bad advice
+8,5,ste27,Inappropriate,N/A
+9,5,ste27,Inappropriate,N/A
+10,5,ste27,Inappropriate,sdad
+11,0,ste27,Inappropriate,N/A
+12,0,ste27,Inappropriate,N/A
+13,0,ste27,Inappropriate,N/A
+14,0,ste27,Inappropriate,N/A
+15,5,ste27,Inappropriate,N/A
+16,5,ste27,Inappropriate,N/A

@@ -16,6 +16,7 @@ import java.util.Map;
  * @author lbh20b
  */
 public class Data {
+    Utils u1 = new Utils();
     public static Map<String, ProductsRecord> productMap = new HashMap();
     public static Map<String, AdviceRecord> adviceMap = new HashMap();
     public static Map<String, UserProjectsRecord> projectsMap = new HashMap();
@@ -77,7 +78,10 @@ public class Data {
             int noReports = Integer.parseInt(items[5]);
             
             AdviceRecord a = new AdviceRecord(id,title,content,type,adviser,noReports);
-               Data.adviceMap.put(String.valueOf(id), a);
+            Data.adviceMap.put(String.valueOf(id), a);
+            
+            
+            
         }
     }
     

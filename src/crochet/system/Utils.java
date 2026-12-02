@@ -191,6 +191,16 @@ public class Utils {
         
     }
     
+     public String[] getAdviceRecordbyId(String searchid){
+        String[] result = new String[6];
+        AdviceRecord retrieved = Data.adviceMap.get(searchid);
+        if(retrieved!=null){
+            result = new String[]{String.valueOf(retrieved.id()), String.valueOf(retrieved.title()), String.valueOf(retrieved.content()),String.valueOf(retrieved.type()), String.valueOf(retrieved.adviser()), String.valueOf(retrieved.noReports())};
+        }
+        return result;
+        
+    }
+    
     public String getBasketItemQuantity(String basketid){
         String quantity = "1";
         BasketRecord retrieved = Data.basketMap.get(basketid);

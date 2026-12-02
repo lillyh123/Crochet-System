@@ -17,7 +17,8 @@ import javax.swing.JOptionPane;
 public class ReportingForm extends javax.swing.JFrame {
     Utils u1 = new Utils();
     MainMenu main = new MainMenu(0);
-    String adviceid;
+    int adviceid;
+    Data d1 = new Data();
     /**
      * Creates new form ReportingForm
      */
@@ -28,7 +29,7 @@ public class ReportingForm extends javax.swing.JFrame {
     
     public void setSentence(String creator, String title, String id){
         SentenceLabel.setText("Reporting " +creator+"'s advice, titled; "+title);
-        adviceid = id;
+        adviceid = Integer.parseInt(id);
     }
     
     /**
@@ -160,11 +161,16 @@ public class ReportingForm extends javax.swing.JFrame {
                 comments = "N/A";
             }
             comments = comments.replaceAll("\\n", "!newline!");
-            String record = reportid+","+adviceid+","+main.username+","+reason+","+comments;
+            String record = reportid+","+String.valueOf(adviceid)+","+main.username+","+reason+","+comments;
             try {
                 u1.writeToFile("Reports.txt", record);
                 CommentsTextbox.setText(" ");
                 JOptionPane.showMessageDialog(rootPane, "Successfully reported advice!");
+                String[] contents = u1.getAdviceRecordbyId(String.valueOf(adviceid));
+                String newcontent = contents[0]+","+contents[1]+","+contents[2]+","+contents[3]+","+contents[4]+","+(Integer.parseInt(contents[5])+1);
+                u1.editFileContent("Advice.txt", adviceid, newcontent);
+                d1.adviceIntoRecords();
+                
             } catch (IOException ex) {
                 Logger.getLogger(ReportingForm.class.getName()).log(Level.SEVERE, null, ex);
             }

@@ -102,7 +102,9 @@ public class MainMenu extends javax.swing.JFrame {
             String[] items = line.split(",");
             AdviceBoxPanel adviceItem = new AdviceBoxPanel();
             adviceItem.setData(items[1], items[2], items[4], items[0]);
-            AllAdvicePanel.add(adviceItem);
+            if(Integer.parseInt(items[5])<=3){
+                AllAdvicePanel.add(adviceItem);
+            }
         }
         AllAdvicePanel.revalidate();
         AllAdvicePanel.repaint();
