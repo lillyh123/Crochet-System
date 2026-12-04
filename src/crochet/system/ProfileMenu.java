@@ -349,7 +349,8 @@ public class ProfileMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_ViewTransactionsButtonActionPerformed
 
     private void EditDetailsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditDetailsButtonActionPerformed
-        // TODO add your handling code here:
+        EditProfileDetails1 editdetails = new EditProfileDetails1();
+        editdetails.setVisible(true);
     }//GEN-LAST:event_EditDetailsButtonActionPerformed
 
     private void AdminmenuButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminmenuButtonActionPerformed
