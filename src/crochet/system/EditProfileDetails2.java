@@ -112,9 +112,9 @@ public class EditProfileDetails2 extends javax.swing.JFrame {
         String newdata = NewDatatxt.getText();
         String username = main.username;
         String usersfile = "User.txt"; //change to users file when have authentication
-        int userRecordLength = 11;  //11 without the bank details, so will need to change
+        int userRecordLength = 15;  //11 without the bank details, so will need to change
       
-        if(field.equals("Password")){ //password index = 10
+        if(field.equals("Password")){ //password index = 11
             if(u1.PasswordFormat(newdata)){
                 String[] userDetails = null;
                 try {
@@ -125,7 +125,7 @@ public class EditProfileDetails2 extends javax.swing.JFrame {
                 
                 String[] newDetails = new String[userRecordLength];
                 for(int i=0; i<newDetails.length; i++){
-                    if(i==10){
+                    if(i==11){
                         newDetails[i] = newdata;
                     }
                     else{

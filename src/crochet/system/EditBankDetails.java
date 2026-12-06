@@ -161,7 +161,7 @@ public class EditBankDetails extends javax.swing.JFrame {
     
     String username = main.username;
     String usersfile = "User.txt"; //change to users file when have authentication
-    int userRecordLength = 14;  //11 without the bank details, so will need to change
+    int userRecordLength = 15;  //12 without the bank details, so will need to change
     
     int accNum = 0;
     try{
@@ -171,7 +171,7 @@ public class EditBankDetails extends javax.swing.JFrame {
     catch(NumberFormatException e){
         JOptionPane.showMessageDialog(rootPane, "Error! Account number must be a number!");
     }
-    //account num index = 11 , sort code = 12, expiry = 13,
+    //account num index = 12 , sort code = 13, expiry = 14,
 
     if(u1.dateFormat(expiry) && u1.sortCodeFormat(sortCode) && accNumValid){
         String[] userDetails = null;
@@ -183,13 +183,13 @@ public class EditBankDetails extends javax.swing.JFrame {
                 
                 String[] newDetails = new String[userRecordLength];
                 for(int i=0; i<newDetails.length; i++){
-                    if(i==11){
+                    if(i==12){
                         newDetails[i] = accountNum;
                     }
-                    else if(i==12){
+                    else if(i==13){
                         newDetails[i] = sortCode;
                     }
-                    else if(i==13){
+                    else if(i==14){
                         newDetails[i] = expiry;
                     }
                     else{

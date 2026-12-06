@@ -1,6 +1,7 @@
-0,blanket,crochted blanket,50.00,cm,200x100x2,Household,7,ste27,8
+0,blanket,crochted blanket,50.0,cm,200x100x2,Household,8,ste27,8
 1,hat,crochet hat,12.0,cm,3x4x5,Clothing,10,ste27,8
-2,asas,ASAs,126.00,mm,5x9x9,Pattern,16,ste27,8
-3,new item,dfsds,30.00,mm,4x9x9,Pattern,5,ste27,8
+2,asas,ASAs,126.0,mm,5x9x9,Pattern,17,ste27,8
+3,new item,dfsds,30.0,mm,4x9x9,Pattern,6,ste27,8
 4,mittens,crocheted,15.25,cm,20x7x1,Clothing,8,ste27,8
 5,blue wool,dyed wool,3.0,m,10x1x2,Accessories,10,ste27,8
+6,Baby blanket,crocheted blue and white,25.0,cm,100x50x2,Household,5,ste027,Password123!
