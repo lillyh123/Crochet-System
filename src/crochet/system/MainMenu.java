@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.BoxLayout;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 
 /**
@@ -62,6 +63,8 @@ public class MainMenu extends javax.swing.JFrame {
         AllTutorialsPanel.setLayout(new BoxLayout(AllTutorialsPanel, BoxLayout.Y_AXIS));
         AllTutorialsPanel.setLayout(new GridLayout(0, 3, 10, 10));
         
+        UnitLabel1.setText((String) UnitCombo.getSelectedItem());
+        UnitLabel2.setText((String) UnitCombo.getSelectedItem());
         
         try{
             FileReader fr = new FileReader("User.txt");
@@ -150,7 +153,6 @@ public class MainMenu extends javax.swing.JFrame {
         MainMenuTab = new javax.swing.JPanel();
         MainmenuSearchbar = new javax.swing.JTextField();
         CreatePatternsTab = new javax.swing.JPanel();
-        PatternsSearchbar = new javax.swing.JTextField();
         jLabel1 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -249,14 +251,6 @@ public class MainMenu extends javax.swing.JFrame {
         MenusTabs.addTab("Main Menu", MainMenuTab);
 
         CreatePatternsTab.setBackground(new java.awt.Color(255, 255, 255));
-
-        PatternsSearchbar.setFont(new java.awt.Font("Century Gothic", 0, 25)); // NOI18N
-        PatternsSearchbar.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 144, 159)));
-        PatternsSearchbar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                PatternsSearchbarActionPerformed(evt);
-            }
-        });
 
         jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 25)); // NOI18N
         jLabel1.setText("Freehand");
@@ -369,53 +363,47 @@ public class MainMenu extends javax.swing.JFrame {
             .addGroup(CreatePatternsTabLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(CreatePatternsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, CreatePatternsTabLayout.createSequentialGroup()
-                        .addGap(0, 120, Short.MAX_VALUE)
-                        .addComponent(PatternsSearchbar, javax.swing.GroupLayout.PREFERRED_SIZE, 805, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(96, 96, 96))
+                    .addGroup(CreatePatternsTabLayout.createSequentialGroup()
+                        .addGroup(CreatePatternsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 76, Short.MAX_VALUE)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(18, 18, 18)
+                        .addGroup(CreatePatternsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(UnitCombo, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(Widthtxt)
+                            .addComponent(Heighttxt))
+                        .addGap(18, 18, 18)
+                        .addGroup(CreatePatternsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(UnitLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(CreatePatternsTabLayout.createSequentialGroup()
+                                .addComponent(UnitLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE))))
                     .addGroup(CreatePatternsTabLayout.createSequentialGroup()
                         .addGroup(CreatePatternsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(CreatePatternsTabLayout.createSequentialGroup()
-                                .addGroup(CreatePatternsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 76, Short.MAX_VALUE)
-                                    .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addComponent(jLabel6)
                                 .addGap(18, 18, 18)
-                                .addGroup(CreatePatternsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(UnitCombo, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(Widthtxt)
-                                    .addComponent(Heighttxt))
-                                .addGap(18, 18, 18)
-                                .addGroup(CreatePatternsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(UnitLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addGroup(CreatePatternsTabLayout.createSequentialGroup()
-                                        .addComponent(UnitLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(0, 0, Short.MAX_VALUE))))
+                                .addComponent(GridSizetxt, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(CreatePatternsTabLayout.createSequentialGroup()
-                                .addGroup(CreatePatternsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(CreatePatternsTabLayout.createSequentialGroup()
-                                        .addComponent(jLabel6)
-                                        .addGap(18, 18, 18)
-                                        .addComponent(GridSizetxt, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(CreatePatternsTabLayout.createSequentialGroup()
-                                        .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(30, 30, 30)
-                                        .addComponent(StitchCombo, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(CreatePatternsTabLayout.createSequentialGroup()
-                                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(DifficultyCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(CreatePatternsTabLayout.createSequentialGroup()
-                                        .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 193, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(NoColourstxt, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                .addGap(0, 0, Short.MAX_VALUE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(CreatePatternsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 325, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(UploadImageButton, javax.swing.GroupLayout.PREFERRED_SIZE, 301, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(173, 173, 173))))
+                                .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(30, 30, 30)
+                                .addComponent(StitchCombo, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(CreatePatternsTabLayout.createSequentialGroup()
+                                .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(DifficultyCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(CreatePatternsTabLayout.createSequentialGroup()
+                                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 193, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(NoColourstxt, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 92, Short.MAX_VALUE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 98, Short.MAX_VALUE)
+                .addGroup(CreatePatternsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 325, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(UploadImageButton, javax.swing.GroupLayout.PREFERRED_SIZE, 301, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(173, 173, 173))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, CreatePatternsTabLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(ContinueButton)
@@ -424,9 +412,7 @@ public class MainMenu extends javax.swing.JFrame {
         CreatePatternsTabLayout.setVerticalGroup(
             CreatePatternsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(CreatePatternsTabLayout.createSequentialGroup()
-                .addGap(26, 26, 26)
-                .addComponent(PatternsSearchbar, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(38, 38, 38)
                 .addGroup(CreatePatternsTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(jLabel10))
@@ -465,7 +451,7 @@ public class MainMenu extends javax.swing.JFrame {
                     .addComponent(UploadImageButton, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(14, 14, 14)
                 .addComponent(ContinueButton)
-                .addContainerGap(98, Short.MAX_VALUE))
+                .addContainerGap(138, Short.MAX_VALUE))
         );
 
         MenusTabs.addTab("Create Patterns", CreatePatternsTab);
@@ -824,10 +810,6 @@ public class MainMenu extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_MainmenuSearchbarActionPerformed
 
-    private void PatternsSearchbarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PatternsSearchbarActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_PatternsSearchbarActionPerformed
-
     private void AdminmenuButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminmenuButtonActionPerformed
         AdminMenu adminmenu = new AdminMenu();
         adminmenu.setVisible(true);
@@ -880,7 +862,52 @@ public class MainMenu extends javax.swing.JFrame {
     }//GEN-LAST:event_UploadImageButtonActionPerformed
 
     private void ContinueButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ContinueButtonActionPerformed
-        // TODO add your handling code here:
+        String unit = String.valueOf(UnitCombo.getSelectedItem());
+        String width = Widthtxt.getText();
+        String height = Heighttxt.getText();
+        String gridsize = GridSizetxt.getText();
+        String noColour = NoColourstxt.getText();
+        String stitch = String.valueOf(StitchCombo.getSelectedItem());
+        String level = String.valueOf(DifficultyCombo.getSelectedItem());
+        boolean SizeValidation = false;
+        boolean CheckInts = false;
+        
+        int gridWidth = 0;
+        int gridHeight = 0;
+        if(gridsize.contains("x") && gridsize.split("x").length==2){                  
+            try{
+                gridWidth = Integer.parseInt(gridsize.split("x")[0]);
+                gridHeight = Integer.parseInt(gridsize.split("x")[1]);
+                SizeValidation = true;
+            }
+            catch(NumberFormatException e){
+                JOptionPane.showMessageDialog(rootPane,"Error! Size must be in the format 'WxH', where width and height are integers!");
+            }
+        }
+        else{
+             JOptionPane.showMessageDialog(rootPane,"Error! Size must be in the format 'WxH', where width and height are integers!");
+        }
+        
+        int numwidth = 0;
+        int numheight = 0;
+        int numcolours = 0;
+        try{
+            numwidth = Integer.parseInt(width);
+            numheight = Integer.parseInt(height);
+            numcolours = Integer.parseInt(noColour);
+            CheckInts = true;
+        }
+        catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(rootPane,"Error! Width, height and number of colours must be an integer!");
+        }
+        
+        if(SizeValidation && CheckInts){
+            FreehandPatternForm freehand = new FreehandPatternForm();
+            int totalSquares = gridWidth*gridHeight;
+            freehand.addSquare(totalSquares,gridWidth);
+            freehand.addColourSquare(numcolours);
+            freehand.setVisible(true);
+        }
     }//GEN-LAST:event_ContinueButtonActionPerformed
 
     /**
@@ -945,7 +972,6 @@ public class MainMenu extends javax.swing.JFrame {
     private javax.swing.JTextField MainmenuSearchbar;
     private javax.swing.JTabbedPane MenusTabs;
     private javax.swing.JTextField NoColourstxt;
-    private javax.swing.JTextField PatternsSearchbar;
     private javax.swing.JButton ProfileButton;
     private javax.swing.JButton SettingsButton;
     private javax.swing.JComboBox<String> StitchCombo;

@@ -46,7 +46,7 @@ public class EditProfileDetails1 extends javax.swing.JFrame {
         jLabel2.setText("Field to edit:");
 
         FieldCombo.setFont(new java.awt.Font("Century Gothic", 0, 15)); // NOI18N
-        FieldCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Username", "Password", "Fullname", "Email", "Address", "Postcode", "Phone number" }));
+        FieldCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Password", "Full name", "Email", "Address", "Postcode", "Phone number", "Bank Details" }));
         FieldCombo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 FieldComboActionPerformed(evt);
@@ -112,9 +112,17 @@ public class EditProfileDetails1 extends javax.swing.JFrame {
 
     private void ContinueButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ContinueButtonActionPerformed
         String field = FieldCombo.getSelectedItem().toString();
-        EditProfileDetails2 editdetails = new EditProfileDetails2();
-        editdetails.SetText(field);
-        editdetails.setVisible(true);
+        if(field.equals("Bank Details")){
+            EditBankDetails bankdetails = new EditBankDetails();
+            bankdetails.setVisible(true);
+            
+        }
+        else{
+            EditProfileDetails2 editdetails = new EditProfileDetails2();
+            editdetails.SetText(field);
+            editdetails.setVisible(true);
+        }
+        
     }//GEN-LAST:event_ContinueButtonActionPerformed
 
     private void FieldComboActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FieldComboActionPerformed

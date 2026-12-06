@@ -4,14 +4,21 @@
  */
 package crochet.system;
 
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 
 /**
  *
  * @author lbh20b
  */
 public class EditProfileDetails2 extends javax.swing.JFrame {
-
+    String field;
+    Utils u1 = new Utils();
+    MainMenu main = new MainMenu(0);
     /**
      * Creates new form EditProfileDetails2
      */
@@ -20,8 +27,9 @@ public class EditProfileDetails2 extends javax.swing.JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
     }
     
-    public void SetText(String field){
-        FieldLabel.setText("Updating: "+field);
+    public void SetText(String item){
+        FieldLabel.setText("Updating: "+item);
+        field = item;
     }
 
     /**
@@ -101,7 +109,210 @@ public class EditProfileDetails2 extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void ReplaceButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ReplaceButtonActionPerformed
+        String newdata = NewDatatxt.getText();
+        String username = main.username;
+        String usersfile = "User.txt"; //change to users file when have authentication
+        int userRecordLength = 11;  //11 without the bank details, so will need to change
+      
+        if(field.equals("Password")){ //password index = 10
+            if(u1.PasswordFormat(newdata)){
+                String[] userDetails = null;
+                try {
+                    userDetails = u1.returnUserRecord(username).split(",");
+                } catch (IOException ex) {
+                    Logger.getLogger(EditProfileDetails2.class.getName()).log(Level.SEVERE, null, ex);
+                }
+                
+                String[] newDetails = new String[userRecordLength];
+                for(int i=0; i<newDetails.length; i++){
+                    if(i==10){
+                        newDetails[i] = newdata;
+                    }
+                    else{
+                        newDetails[i] = userDetails[i];
+                    }
+                }
+                String updatedDetails = String.join(",", newDetails);
+                try {
+                    u1.editUserFileContent(usersfile, username, updatedDetails);
+                    JOptionPane.showMessageDialog(rootPane, "Success! Password successfully updated!");
+                } catch (IOException ex) {
+                    Logger.getLogger(EditProfileDetails2.class.getName()).log(Level.SEVERE, null, ex);
+                }   
+            }
+            else{
+                JOptionPane.showMessageDialog(rootPane, "Error! Password must contain at least 10 characters, a number, upper and lower case and a special character!");
+            }
+        }
+       
+        else if(field.equals("Email")){  //email index = 3
+            if(u1.EmailFormat(newdata)){
+                String[] userDetails = null;
+                try {
+                    userDetails = u1.returnUserRecord(username).split(",");
+                } catch (IOException ex) {
+                    Logger.getLogger(EditProfileDetails2.class.getName()).log(Level.SEVERE, null, ex);
+                }
+                
+                String[] newDetails = new String[userRecordLength];
+                for(int i=0; i<newDetails.length; i++){
+                    if(i==3){
+                        newDetails[i] = newdata;
+                    }
+                    else{
+                        newDetails[i] = userDetails[i];
+                    }
+                }
+                String updatedDetails = String.join(",", newDetails);
+                try {
+                    u1.editUserFileContent(usersfile, username, updatedDetails);
+                    JOptionPane.showMessageDialog(rootPane, "Success! Email successfully updated!");
+                    
+                } catch (IOException ex) {
+                    Logger.getLogger(EditProfileDetails2.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+            else{
+                JOptionPane.showMessageDialog(rootPane, "Error! Email must be the correct format!");
+            }
+        }
         
+        else if(field.equals("Phone number")){  //phone no. index = 4
+            if(u1.PhoneNoFormat(newdata)){
+                String[] userDetails = null;
+                try {
+                    userDetails = u1.returnUserRecord(username).split(",");
+                } catch (IOException ex) {
+                    Logger.getLogger(EditProfileDetails2.class.getName()).log(Level.SEVERE, null, ex);
+                }
+                
+                String[] newDetails = new String[userRecordLength];
+                for(int i=0; i<newDetails.length; i++){
+                    if(i==4){
+                        newDetails[i] = newdata;
+                    }
+                    else{
+                        newDetails[i] = userDetails[i];
+                    }
+                }
+                String updatedDetails = String.join(",", newDetails);
+                try {
+                    u1.editUserFileContent(usersfile, username, updatedDetails);
+                    JOptionPane.showMessageDialog(rootPane, "Success! Phone number successfully updated!");
+                } catch (IOException ex) {
+                    Logger.getLogger(EditProfileDetails2.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+            else{
+                JOptionPane.showMessageDialog(rootPane, "Error! Phone number must be 11 numbers!");
+            }
+        }
+        
+        else if(field.equals("Postcode")){  //postcode index = 7
+            if(u1.PostCodeFormat(newdata)){
+                String[] userDetails = null;
+                try {
+                    userDetails = u1.returnUserRecord(username).split(",");
+                } catch (IOException ex) {
+                    Logger.getLogger(EditProfileDetails2.class.getName()).log(Level.SEVERE, null, ex);
+                }
+                
+                String[] newDetails = new String[userRecordLength];
+                for(int i=0; i<newDetails.length; i++){
+                    if(i==7){
+                        newDetails[i] = newdata;
+                    }
+                    else{
+                        newDetails[i] = userDetails[i];
+                    }
+                }
+                String updatedDetails = String.join(",", newDetails);
+                try {
+                    u1.editUserFileContent(usersfile, username, updatedDetails);
+                    JOptionPane.showMessageDialog(rootPane, "Success! Postcode successfully updated!");
+                } catch (IOException ex) {
+                    Logger.getLogger(EditProfileDetails2.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+            else{
+                JOptionPane.showMessageDialog(rootPane, "Error! Postcode must be in the format LL00 00L!");
+            }
+        }
+        
+        else if(field.equals("Full name")){ //first name index = 1, second name = 2
+            if(u1.presenceCheck(newdata) && newdata.split(" ").length==2){
+                String[] userDetails = null;
+                String firstname = newdata.split(" ")[0];
+                String lastname = newdata.split(" ")[1];
+                try {
+                    userDetails = u1.returnUserRecord(username).split(",");
+                } catch (IOException ex) {
+                    Logger.getLogger(EditProfileDetails2.class.getName()).log(Level.SEVERE, null, ex);
+                }
+                
+                String[] newDetails = new String[userRecordLength];
+                for(int i=0; i<newDetails.length; i++){
+                    if(i==1){
+                        newDetails[i] = firstname;
+                    }
+                    else if(i==2){
+                        newDetails[i] = lastname;
+                    }
+                    else{
+                        newDetails[i] = userDetails[i];
+                    }
+                }
+                String updatedDetails = String.join(",", newDetails);
+                try {
+                    u1.editUserFileContent(usersfile, username, updatedDetails);
+                    JOptionPane.showMessageDialog(rootPane, "Success! First and last name successfully updated!");
+                } catch (IOException ex) {
+                    Logger.getLogger(EditProfileDetails2.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+            else{
+              JOptionPane.showMessageDialog(rootPane, "Error! "+field+" must be at two words!");
+            }
+        }
+        
+        else{ //address (index = 6)
+            if(u1.presenceCheck(newdata)){
+                int index;
+                if(field.equals("Address")){
+                    index = 6;
+                }
+                else{
+                    index = 0;
+                }
+                String[] userDetails = null;
+                try {
+                    userDetails = u1.returnUserRecord(username).split(",");
+                } catch (IOException ex) {
+                    Logger.getLogger(EditProfileDetails2.class.getName()).log(Level.SEVERE, null, ex);
+                }
+                
+                String[] newDetails = new String[userRecordLength];
+                for(int i=0; i<newDetails.length; i++){
+                    if(i==index){
+                        newDetails[i] = newdata;
+                    }
+                    else{
+                        newDetails[i] = userDetails[i];
+                    }
+                }
+                String updatedDetails = String.join(",", newDetails);
+                try {
+                    u1.editUserFileContent(usersfile, username, updatedDetails);
+                    JOptionPane.showMessageDialog(rootPane, "Success! "+field+" successfully updated!");
+                } catch (IOException ex) {
+                    Logger.getLogger(EditProfileDetails2.class.getName()).log(Level.SEVERE, null, ex);
+                }
+                
+            }
+            else{
+                JOptionPane.showMessageDialog(rootPane, "Error! "+field+" must have content!");
+            }
+        }
     }//GEN-LAST:event_ReplaceButtonActionPerformed
 
     /**
